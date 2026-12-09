@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { Ico } from "./icons";
 import { AmountChart, Band, Calendar, Card, Field, PlainTable, SecHead, Sel, Tbl, rollingCount } from "./components";
+import { LEGAL, LegalPage, SiteFooter, basisLabel, readLegal, type LegalId } from "./legal";
 import {
   AMT_OPTS,
   BENEFITS,
@@ -22,9 +23,17 @@ import {
   type Prof,
 } from "./model";
 
+function clearHash(): void {
+  const url = window.location.pathname + window.location.search;
+  history.pushState(null, "", url);
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
 export default function App() {
   const [active, setActive] = useState("match");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [page, setPage] = useState<LegalId | null>(() => readLegal(window.location.hash));
+  const pending = useRef<string | null>(null);
   const [mode, setMode] = useState("나이");
   const [age, setAge] = useState("");
   const [pst, setPst] = useState("선택 안 함");
@@ -128,6 +137,32 @@ export default function App() {
   };
 
   useEffect(() => {
+    const sync = (): void => setPage(readLegal(window.location.hash));
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    const found = LEGAL.find((item) => item.id === page);
+    document.title = found ? found.title + " · 청년 창업가의 생존 로드맵" : "청년 창업가의 생존 로드맵";
+    if (page) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const id = pending.current;
+    if (!id) return;
+    pending.current = null;
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, [page]);
+
+  useEffect(() => {
+    if (page) return;
     const onScroll = (): void => {
       let current = SIDE[0].id;
       for (const section of SIDE) {
@@ -138,11 +173,25 @@ export default function App() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [page]);
+
+  const goHome = (): void => {
+    setMenuOpen(false);
+    if (page) {
+      clearHash();
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const goTo = (id: string): void => {
     setActive(id);
     setMenuOpen(false);
+    if (page) {
+      pending.current = id;
+      clearHash();
+      return;
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -157,10 +206,12 @@ export default function App() {
       <div className="gx-shell">
         <aside className={"gx-side" + (menuOpen ? " open" : "")}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "4px 8px 16px 16px" }}>
-            <span style={{ width: 36, height: 36, borderRadius: 9999, background: K.green, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-              <Ico name="star" size={18} />
-            </span>
-            <span className="gx-side-brand" style={{ fontSize: 15, lineHeight: "20px", fontWeight: 700, color: K.green3 }}>청년 창업가의<br />생존 로드맵</span>
+            <button type="button" className="gx-brand" onClick={goHome}>
+              <span style={{ width: 36, height: 36, borderRadius: 9999, background: K.green, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                <Ico name="star" size={18} />
+              </span>
+              <span className="gx-side-brand" style={{ fontSize: 15, lineHeight: "20px", fontWeight: 700, color: K.green3 }}>청년 창업가의<br />생존 로드맵</span>
+            </button>
             <button type="button" className="gx-menu-btn" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
               <Ico name="menu" size={16} />
               메뉴
@@ -169,12 +220,21 @@ export default function App() {
           <div className="gx-list">
             <nav aria-label="페이지 메뉴">
               {SIDE.map((section) => (
-                <button key={section.id} type="button" className={"gx-item" + (active === section.id ? " on" : "")} onClick={() => goTo(section.id)}>
+                <button key={section.id} type="button" className={"gx-item" + (!page && active === section.id ? " on" : "")} onClick={() => goTo(section.id)}>
                   <Ico name={section.icon} color={active === section.id ? K.green : K.muted} size={17} />
                   {section.label}
                 </button>
               ))}
             </nav>
+            <div className="gx-legal-side">
+              <span>안내</span>
+              {LEGAL.map((item) => (
+                <a key={item.id} href={"#/" + item.id} className={"gx-item" + (page === item.id ? " on" : "")} onClick={() => setMenuOpen(false)}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+            {page ? null : (<>
             <div style={{ margin: "20px 0 12px 16px", paddingTop: 16, borderTop: "1px solid " + K.hair, display: "flex", alignItems: "center", gap: 8 }}>
               <Ico name="filter" color={K.green3} size={16} />
               <span style={{ fontSize: 15, fontWeight: 700, color: K.green3 }}>상세 필터</span>
@@ -227,19 +287,23 @@ export default function App() {
               <button type="button" className="gx-btn" style={{ height: 38, fontSize: 15, flex: 1 }} onClick={() => goTo(filterOn ? "explore" : "c1")}>결과 보기</button>
               <button type="button" className="gx-btn ghost" style={{ height: 38, fontSize: 15 }} onClick={resetFilters}>초기화</button>
             </div>
+            </>)}
           </div>
         </aside>
 
         <main className="gx-main">
+          {page ? <LegalPage id={page} /> : (<>
           <header style={{ position: "relative", overflow: "hidden", background: "linear-gradient(135deg, #02913F 0%, #016B30 100%)", padding: "60px 0 52px" }}>
             <span style={{ position: "absolute", right: -90, top: -110, width: 380, height: 380, borderRadius: 9999, background: "rgba(255,255,255,0.08)" }} />
             <span style={{ position: "absolute", left: -120, bottom: -190, width: 360, height: 360, borderRadius: 9999, background: "rgba(255,255,255,0.07)" }} />
             <div className="gx-wrap" style={{ position: "relative" }}>
               <span style={{ display: "inline-block", padding: "6px 14px", borderRadius: 9999, background: "rgba(255,255,255,0.2)", color: "#ffffff", fontSize: 15, lineHeight: "20px", fontWeight: 600 }}>마지막 확인: {meta.lastChecked} · 누구나 쓰는 가이드</span>
-              <h1 style={{ margin: "18px 0 12px", fontSize: "clamp(28px, 4vw, 42px)", lineHeight: 1.25, fontWeight: 700, color: "#ffffff", letterSpacing: "-0.5px" }}>2026 청년 창업 지원 프로그램 가이드</h1>
-              <p style={{ margin: "0 0 28px", maxWidth: 760, fontSize: 16, lineHeight: 1.55, color: "#ffffff" }}>
+              <h1 style={{ margin: "18px 0 8px", fontSize: "clamp(28px, 4vw, 42px)", lineHeight: 1.25, fontWeight: 700, color: "#ffffff", letterSpacing: "-0.5px" }}>청년 창업가의 생존 로드맵</h1>
+              <p className="gx-hero-sub">{basisLabel()} 청년 창업 지원 프로그램 가이드</p>
+              <p style={{ margin: "0 0 16px", maxWidth: 760, fontSize: 16, lineHeight: 1.55, color: "#ffffff" }}>
                 교육·투자·지원금·공모전·공간·해외·기타 7개 분류, {ITEMS.length}개 프로그램을 모았어요. 추천 점수로 좋은 곳을 한눈에 보고, 연간 캘린더로 보통 언제 모집하는지 확인하세요. 정확한 접수일은 카드의 공식 공고에서 확인해요.
               </p>
+              <p className="gx-hero-note">금액·자격·모집 시기는 참고용이며 공식 공고와 다를 수 있습니다. 정부·운영기관과 무관한 개인 안내입니다. <a href="#/notice">면책·출처</a></p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 16 }}>
                 {meta.hero.map((card) => (
                   <div key={card.label} style={{ minWidth: 0, borderRadius: 14, background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.3)", padding: 22 }}>
@@ -505,6 +569,8 @@ export default function App() {
               </div>
             </div>
           </footer>
+          </>)}
+          <SiteFooter />
         </main>
       </div>
     </div>

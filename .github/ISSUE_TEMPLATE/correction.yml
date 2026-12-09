@@ -1,0 +1,45 @@
+name: 정보 수정 요청
+description: 프로그램 정보가 틀렸거나, 빠진 프로그램을 제안할 때
+title: "[수정] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        공식 공고에서 확인한 내용만 적어 주세요. 주민등록번호, 전화번호, 계좌번호는 적지 마세요. 이슈는 공개됩니다.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 요청 종류
+      options:
+        - 있는 프로그램의 정보 수정
+        - 새 프로그램 제안
+        - 기타
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 프로그램 이름
+      description: 사이트에 있는 이름과 같게 적거나, 새 프로그램이면 공식 이름을 적어 주세요.
+      placeholder: 예비창업패키지
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 무엇이 틀렸거나, 무엇을 추가하면 좋은지
+      description: 금액, 자격, 모집 시기, 지금 접수 여부, 링크 가운데 해당하는 것을 적어 주세요.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 공식 공고 링크
+      description: 확인한 기관 페이지 주소가 있으면 적어 주세요.
+      placeholder: https://
+  - type: input
+    id: checked
+    attributes:
+      label: 확인한 날짜
+      placeholder: 2026-12-09
