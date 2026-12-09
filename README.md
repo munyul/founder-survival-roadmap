@@ -37,6 +37,10 @@ npm run preview
 
 절차, 점수 계산, 흐리게 보이는 규칙, 새 프로그램을 넣는 방법은 [docs/DATA_UPDATE.md](docs/DATA_UPDATE.md)에 있습니다.
 
+## 법적 안내
+
+사이트 안에서 개인정보처리방침, 이용약관, 면책 및 출처 안내를 볼 수 있습니다. 주소는 `#/privacy`, `#/terms`, `#/notice` 입니다. 운영자는 문동율 개인이고, 문의와 정보 수정 요청은 GitHub Issues로 받습니다.
+
 ## 배포
 
 `main`에 푸시되면 GitHub Actions(`.github/workflows/pages.yml`)가 사이트를 빌드하고 GitHub Pages에 올립니다. Vite `base`는 `/founder-survival-roadmap/` 입니다.
