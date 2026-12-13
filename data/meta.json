@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026.12.09",
+  "lastChecked": "2026.12.14",
   "mssUrl": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1064197",
   "live": {
     "한국장학재단 창업기숙사 (2027)": {
@@ -9,10 +9,6 @@
     "TIPS (민간 투자 연계 R&D)": {
       "open": true,
       "until": "2026-12-31"
-    },
-    "트레일마크 프론티어 1기": {
-      "open": true,
-      "until": "2026-12-13"
     },
     "프라이머 배치 30기": {
       "open": true,
@@ -42,14 +38,6 @@
       "open": true,
       "until": "2026-12-31"
     },
-    "AI·공공데이터·정보공개 대국민 혁신 아이디어 공모전": {
-      "open": true,
-      "until": "2026-12-10"
-    },
-    "2026 비 마이 에이전트(Be My Agent) 공모전": {
-      "open": true,
-      "until": "2026-12-11"
-    },
     "2026 국가시범도시 AI 아이디어·기술 공모전 (Track 01 아이디어)": {
       "open": true,
       "until": "2026-12-14"
@@ -78,10 +66,6 @@
       "open": true,
       "until": "2027-01-15"
     },
-    "Post 수출 1조 달러 아이디어 공모전": {
-      "open": true,
-      "until": "2026-12-13"
-    },
     "2026 슈만 챌린지: EU-한 파트너십 정책 아이디어 공모전": {
       "open": true,
       "until": "2026-12-30"
@@ -97,10 +81,6 @@
     "2026 지역 중소기업 숏폼 영상 공모전 (AI 영상 부문)": {
       "open": true,
       "until": "2026-12-24"
-    },
-    "VIVID RE:PLAY 6개 IP로 만드는 AI영상 공모전": {
-      "open": true,
-      "until": "2026-12-13"
     },
     "NEXMUSE AI Music Video Contest 2027": {
       "open": true,
