@@ -1,5 +1,5 @@
 {
-  "lastChecked": "2026.12.14",
+  "lastChecked": "2026.12.21",
   "mssUrl": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1064197",
   "live": {
     "한국장학재단 창업기숙사 (2027)": {
@@ -28,7 +28,7 @@
     },
     "LG CNS AM Inspire Camp 8기": {
       "open": true,
-      "until": "2026-12-14"
+      "until": "2026-12-27"
     },
     "크래프톤 AI 펠로우십 5기": {
       "open": true,
@@ -36,19 +36,7 @@
     },
     "Entrepreneurs First The Bridge (샌프란시스코)": {
       "open": true,
-      "until": "2026-12-31"
-    },
-    "2026 국가시범도시 AI 아이디어·기술 공모전 (Track 01 아이디어)": {
-      "open": true,
-      "until": "2026-12-14"
-    },
-    "세종사이버대학교 전국민 AI 공모전 「AI 불씨」": {
-      "open": true,
-      "until": "2026-12-20"
-    },
-    "매경 AladdinX AI 창업경진대회": {
-      "open": true,
-      "until": "2026-12-20"
+      "until": "2027-01-10"
     },
     "사랑의열매 배분사업 아이디어 공모전": {
       "open": true,
@@ -86,10 +74,6 @@
       "open": true,
       "until": "2026-12-28"
     },
-    "제3회 공유숙박을 활용한 지역관광 활성화 방안 공모전": {
-      "open": true,
-      "until": "2026-12-18"
-    },
     "Entrepreneur First — London Program Spring 2027": {
       "open": true,
       "until": "2027-01-10"
@@ -124,6 +108,24 @@
     },
     "EF Start (7일 원격 챌린지)": {
       "open": true
+    },
+    "South Park Commons Founder Fellowship": {
+      "open": true,
+      "until": "2027-01-10"
+    },
+    "Y Combinator (글로벌)": {
+      "open": true,
+      "until": "2027-02-15"
+    },
+    "Powerhouse Residency (선전 하드웨어 10주)": {
+      "open": true
+    },
+    "HAX (SOSV 하드웨어 액셀러레이터)": {
+      "open": true
+    },
+    "디캠프 배치 10기": {
+      "open": true,
+      "until": "2027-01-05"
     }
   },
   "season": {
