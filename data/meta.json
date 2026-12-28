@@ -1,10 +1,10 @@
 {
-  "lastChecked": "2026.12.21",
-  "mssUrl": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1064197",
+  "lastChecked": "2026.12.28",
+  "mssUrl": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1073556&cbIdx=310",
   "live": {
     "한국장학재단 창업기숙사 (2027)": {
       "open": true,
-      "until": "2026-12-22"
+      "until": "2026-12-28"
     },
     "TIPS (민간 투자 연계 R&D)": {
       "open": true,
@@ -25,14 +25,6 @@
     "앤틀러코리아 Inception 9 (레지던시)": {
       "open": true,
       "until": "2027-02-28"
-    },
-    "LG CNS AM Inspire Camp 8기": {
-      "open": true,
-      "until": "2026-12-27"
-    },
-    "크래프톤 AI 펠로우십 5기": {
-      "open": true,
-      "until": "2026-12-27"
     },
     "Entrepreneurs First The Bridge (샌프란시스코)": {
       "open": true,
@@ -66,21 +58,16 @@
       "open": true,
       "until": "2027-01-05"
     },
-    "2026 지역 중소기업 숏폼 영상 공모전 (AI 영상 부문)": {
-      "open": true,
-      "until": "2026-12-24"
-    },
     "NEXMUSE AI Music Video Contest 2027": {
       "open": true,
-      "until": "2026-12-28"
+      "until": "2027-01-31"
     },
     "Entrepreneur First — London Program Spring 2027": {
       "open": true,
       "until": "2027-01-10"
     },
     "전국 창업보육센터 입주 (BI-Net)": {
-      "open": true,
-      "until": "2026-12-31"
+      "open": true
     },
     "K-디지털 트레이닝 (국민내일배움카드)": {
       "open": true
@@ -115,7 +102,7 @@
     },
     "Y Combinator (글로벌)": {
       "open": true,
-      "until": "2027-02-15"
+      "until": "2027-02-22"
     },
     "Powerhouse Residency (선전 하드웨어 10주)": {
       "open": true
@@ -126,6 +113,10 @@
     "디캠프 배치 10기": {
       "open": true,
       "until": "2027-01-05"
+    },
+    "크래프톤 정글 SW-AI Lab 14기": {
+      "open": true,
+      "until": "2027-01-17"
     }
   },
   "season": {
@@ -168,9 +159,9 @@
       ]
     ],
     "창업성공패키지 (청년창업사관학교)": [
-      "매년 1월경",
+      "2027년 3월 공고 예정",
       [
-        1
+        3
       ]
     ],
     "제품화 ALL-In-One 팩": [
@@ -424,10 +415,10 @@
       ]
     ],
     "모두의 창업 (2027)": [
-      "연 2회 (상·하반기)",
+      "연 2회 (2027년 1차 2~3월 예정)",
       [
-        4,
-        5,
+        2,
+        3,
         8,
         9
       ]
@@ -1699,9 +1690,9 @@
   ],
   "sources": [
     {
-      "title": "2026 창업지원사업 통합공고 (중기부 공고 제2025-648호)",
+      "title": "2027 창업지원사업 통합공고 (중기부 공고 제2026-693호)",
       "site": "mss.go.kr",
-      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1064197"
+      "url": "https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1073556&cbIdx=310"
     },
     {
       "title": "2026 창업지원사업 통합공고 정책브리핑",
